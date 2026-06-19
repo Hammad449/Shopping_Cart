@@ -6,9 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public class ProductRepository extends JpaRepository<Product, Long> {
+public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    List<Product> findByCategoryName(String category);
+    List<Product> findByCategoryName(Long category);
 
     List<Product> findByBrand(String brand);
 
@@ -23,5 +23,5 @@ public class ProductRepository extends JpaRepository<Product, Long> {
     Long countByBrandAndName(String brand, String name);
 
     }
-}
+
 
